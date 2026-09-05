@@ -36,6 +36,7 @@ Nitrite database is designed to be simple and easy to use, making it a good choi
 - Transaction support
 - Schema migration support
 - Encryption support
+- [Cryptand](/cryptand/overview) — a cross-language, encrypted `.cryptand` file format shared by every SDK
 
 ## ⛔ What Nitrite is not
 

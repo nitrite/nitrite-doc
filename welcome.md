@@ -53,9 +53,13 @@ Nitrite database is an open-source project released under the terms of the [Apac
 
 Give a ⭐️ if this project helped you! Please consider [donating](https://github.com/sponsors/anidotnet) to support the development and maintenance.
 
+## 💬 Community
+
+Join the [Dizitart Discord server](https://discord.dizitart.com) to ask questions, share what you are building with Nitrite and talk directly with the maintainers and other users.
+
 ## 💚 Contributing
 
-Contributions, issues and feature requests are welcome. Feel free to open a discussion thread [here](https://github.com/orgs/nitrite/discussions).
+Contributions, issues and feature requests are welcome. Feel free to open a discussion thread [here](https://github.com/orgs/nitrite/discussions) or chat with us on [Discord](https://discord.dizitart.com).
 
 ## 🎞️ Showcase
 

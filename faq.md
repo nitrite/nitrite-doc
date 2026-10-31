@@ -48,7 +48,11 @@ If you find any issues in the documentation, please raise an issue [here](https:
 
 ## What if I had any suggestions/questions?
 
-If you have any suggestions or questions about Nitrite, please start a discussion [here](https://github.com/orgs/nitrite/discussions).
+If you have any suggestions or questions about Nitrite, please start a discussion [here](https://github.com/orgs/nitrite/discussions) or join our [Discord server](https://discord.dizitart.com) to chat with the community.
+
+## Is there a Nitrite community chat?
+
+Yes. Join the [Dizitart Discord server](https://discord.dizitart.com) to get help, share feedback and stay up to date with Nitrite releases.
 
 ## What is the license of Nitrite?
 

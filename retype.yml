@@ -19,6 +19,11 @@ links:
     icon: mark-github
     target: blank
 
+  - text: Discord
+    link: https://discord.dizitart.com
+    icon: comment-discussion
+    target: blank
+
   - text: Donate
     link: https://github.com/sponsors/anidotnet
     icon: heart-fill

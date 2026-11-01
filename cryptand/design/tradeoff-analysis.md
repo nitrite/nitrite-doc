@@ -1121,6 +1121,325 @@ spec's word is the right one; it is worth writing down that it is satisfied by a
 lock rather than by an instruction, because an implementer looking for
 `compare_exchange` will not find one.
 
+### 8.16 Phase 19 — the definition of value order, tested for the first time
+
+`02-value-encoding.md` §8 is the chapter that opens *"defined here once, for all
+SDKs, ending the current divergence"*. A coverage run across the three
+implementations found it was the least tested chapter in the project, and the
+reason is worth stating plainly: **it is the one chapter whose output never
+reaches a file.** Every other chapter is checked by the cross-language round
+trip, because a disagreement changes bytes. §8's order is consumed in memory,
+by sorts and equality checks, so three implementations could disagree
+completely and every conformance vector, every interop direction and every
+verifier would still pass.
+
+They did disagree. Coverage before this phase: Dart `compare.dart` **0 of 144
+lines**, Rust `compare.rs` **7 of 134**, and Java had **no implementation of §8
+at all** — it had CKE's byte comparison and nothing that ordered values.
+
+| | defect | fix |
+|---|---|---|
+| ⚠ 66 | **Rule 10 defers to `03-key-encoding.md` §2's tag table for cross-type order, and that table has no entry for `DOC` or `MAP`** — correctly, since it is a table of *key* group tags and neither has a key encoding. But rule 8 orders them, so the order §8 calls total was not. Dart ranked `DOC` below `MAP`, using `0xB0`/`0xB1` — inside the range §2 **reserves**; Rust ranked `MAP` below `DOC` at `0xA1`/`0xA2`. Two shipped implementations, opposite answers, and nothing could observe it because the ranks are never written to a file | rule 10 gains the two ranks explicitly, as **ordering ranks and not group tags**: `ARRAY < MAP < DOC`, which is the order rule 8 itself lists them in. `0xB0`–`0xEF` stay reserved. Dart moved |
+| ⚠ 67 | **Comparing two values §8 does not order returned "equal" in Rust.** The closing paragraph made using them as an index key an error and said nothing about comparing them, and an infallible `Ordering` signature has no other answer available. Measured: `values_equal` on two **different** `GEOMETRY` values returned `true`. That is not a conservative default — it makes them indistinguishable to a sort, a deduplication and an equality check, silently | §8 makes the comparison itself an error, and forbids returning equal. `compare_values` is now fallible in Rust, as it already was in Dart. An unordered value *inside* a container is still ranked deterministically, because sorting a list of documents has to stay defined |
+| 68 | **Every `DEC128` compared equal to every other, and to integer zero.** Rule 2 puts `DEC128` in the numeric domain; Rust routed it to `compare_numeric`, whose exact decomposition has no case for it, so it decomposed to zero. `DEC128(5)` tested equal to `INT(0)`. The code even said the caller avoids this, and nothing made the caller avoid it | §8 requires an implementation without exact decimal arithmetic to **refuse** rather than approximate. Both now refuse, as Dart already did |
+| 69 | **Dart's own header named `test/cke_order_test.dart` as "the single most important test in this package".** That file had never existed. `cke_test.dart` does test the numeric ordering invariant — against a `referenceCompareNumeric` local to the test, so the *shipped* order and the *shipped* key encoding were never compared to each other | §8 now requires the agreement test by name: `sign(compare(a,b))` and `sign(memcmp(CKE(a), CKE(b)))` over every key-encodable pair. Written in all three: Dart +26, Rust +24, Java +24 tests |
+
+**The pattern, and it is the project's oldest one.** Defects 66 through 68 are
+each *a rule that is correct under an assumption nobody wrote down* — rule 10
+assumed every ordered type has a group tag; the closing paragraph assumed
+"cannot be a key" and "cannot be compared" are the same sentence; rule 2 assumed
+an implementation in the numeric domain can do decimal arithmetic. Defects 9, 23
+and 33 were the same shape.
+
+**What is new here is the reason they survived so long.** The cross-language
+gate is this project's strongest instrument and it is blind to anything that
+does not change a byte. Chapter 08's EWKB rejection, chapter 14's page
+encryption and chapter 04's disjointness were all eventually caught by a file;
+§8 cannot be. A chapter whose output is not durable needs a test that names the
+invariant, because there is no file to disagree about.
+
+**A control that cannot fail, the sixth time.** The first version of the pair
+sweep contained no character in `U+E000`–`U+FFFF`. UTF-16 code-unit order and
+UTF-8 byte order differ only for a pair that straddles the surrogate range, so
+replacing the comparison with Java's `String.compareTo` — the exact mistake the
+rule exists to prevent — left the 20 000-pair sweep passing, and only the
+hand-written rule 4 case failed. Adding `U+FF61` to the corpus makes the sweep
+itself the control: the same substitution now fails two tests.
+
+### 8.17 Phase 20 — the codec nobody wrote
+
+`01-container.md` §7 says LZ4 is "the default and the only codec a Level-0
+implementation MUST support", and `12-profiles.md` §1's table gives every
+profile a `page_codec`. A coverage run found the row was fiction: **compression
+was in no write path in any of the three implementations.**
+
+| implementation | what it had |
+|---|---|
+| Rust | a correct `codec.rs` over `lz4_flex`, and an `encode_data_page` with **no callers**; the pager never mentioned `COMPRESSED` |
+| Java | `Lz4.decompress` wired into the pager's read path and **0 % coverage**; the write path *cleared* `flags.COMPRESSED` and set `codec = 0` |
+| Dart | **no LZ4 at all**, and no code path that read `flags.COMPRESSED` anywhere |
+
+All three wrote `page_codec = 0`, so the twelve-direction interop gate passed —
+and would have kept passing forever. The conformance vector recorded
+`page_codec = 0` at offset 177, which is a superblock no conforming `mobile`
+writer would produce, so **the vector encoded the defect**.
+
+**This is defect 58's shape a second time**, and the resemblance is exact: the
+primitive existed, was correct, and was called only from somewhere that is not
+the write path; a metric-shaped signal (here, the vector) reported the
+reassuring value; and every test round-tripped, which a page does perfectly
+when nothing happened to it.
+
+| | defect | fix |
+|---|---|---|
+| ⚠⚠ 70 | **§7 unimplemented in every write path, and Dart could not read a conforming file at all** — it ignored `flags.COMPRESSED` and handed the compressed bytes to the B+tree parser. Turning Rust's profile default on produced, on the first run, `page 8235: cell pointers overrun the payload` from Dart. A page that happened to parse would have returned garbage instead | LZ4 in the pager in all three — the one place both the CoW trees and the segment builder pass through, which is where defect 58 put the cipher. `page_codec` is a real profile constant, and comes from the *file* on open, so a desktop opening a phone's database keeps the codec the phone chose |
+| 71 | **`lz4_flex` takes the declared size as a capacity *hint*.** A truncated block decoded **short and returned `Ok`**; Dart and Java refuse. A page then decodes to fewer bytes than `payload_len` declares and the caller reads its tail as zeros — silent corruption from a crafted file, which is precisely what `14 §9` is about | §7 requires a decoder to refuse anything but exactly `payload_len` bytes; `codec::decompress` checks it |
+| 72 | **Compressing a page inside an extent breaks a reader that parses the extent at fixed offsets** — which the Rust `Segment` does, holding the extent as raw bytes. Dart's `writeExtent` routed through the compressing `write`, so a segment head was compressed and Rust reported "segment header magic mismatch" several steps later, in the other language | §7 states the rule, and all three check it **on the header** (`extent_pages > 1`) rather than on the call path, because the call path is what got it wrong |
+| 73 | **A keyless reader tried to LZ4-decode ciphertext.** §5.1 keeps headers in the clear so that verify, repair and containment run without the key — so such a reader legitimately sees `COMPRESSED` set over bytes it cannot decrypt. Reachable with no bug at all | §7 spells out the read order and forbids decompressing a page still holding ciphertext |
+| 74 | **The vector generator had drifted from the vector.** Defect 59's `stored_len` at offset 28, and its note, were hand-edited into the committed JSON and never put in `tool/generate_vectors.dart` — so the first regeneration in three days silently reverted them | both are in the generator. A generated file that is hand-edited stops being generated |
+
+**What §7 is worth, measured.** A document-shaped page — repeated field names,
+short values, which is what this format actually holds — stores in **under half
+a page**, and the tests assert that rather than only asserting the round trip,
+because a correctness-only test lets the benefit quietly go to zero.
+
+**The new conformance vector is `codec/lz4.json`, and it says something the
+others do not: only the decoder is normative.** Any conforming LZ4 block
+decompresses to the same output whatever produced it, so a reader is checked
+against the recorded blocks and a writer is *not* required to reproduce them —
+the same freedom §2.3 gives the R-tree split. The blocks were cross-checked in
+all six directions between the three compressors and the three decoders, 50
+blocks each way, before any of this was wired in; that check is what made it
+safe to change three write paths at once.
+
+**What is still not implemented, stated rather than left to be discovered
+again:** §7's *value-log record* compression. Records are compressed
+individually and flagged in the segment header's `codec`, and no implementation
+does it. On a `desktop` profile, where `vlog_min` is 256 B, that is where the
+bulk of the bytes are — so the space win now measured is the smaller half.
+
+### 8.18 Phase 21 — the chapter that was present and unimplemented
+
+`13-operations.md` §9's planner statistics were in the same state as §7's
+codec, one layer up. Coverage found it:
+
+| implementation | what it had |
+|---|---|
+| Dart | the whole chapter, wired into `analyze` / `statsOf` / `mostSelective` |
+| Rust | `stats.rs` — the HyperLogLog, the equi-depth histogram, the byte-bounded `fit_to` — at **0 % line coverage, with no caller anywhere in the crate**, held in the build by a `pub fn _unused()` at the bottom |
+| Java | **absent entirely**: no sketch, no histogram, no `params.stats`, and nothing that chose an index on evidence |
+
+There is no defect number for this because nothing is *wrong*: Rust's sketch is
+correct and Dart's wiring is correct. It is the gap the project keeps finding
+in a new place — **code that is present and unreached** — and the reason it
+survives is always the same one. §9 is advisory by design, so a database with
+no statistics behaves identically to a database with good ones, only slower.
+Nothing fails. The interop gate cannot see it, because statistics are per-file
+metadata that a reader is explicitly allowed to ignore.
+
+Rust's `stats.rs` is now reached through `Indexing::analyze`, `stats_of` and
+`most_selective`; Java has `ops.IndexStats` and the same three on
+`Collection.IndexBinding`. 14 Rust tests, 13 Java.
+
+**What the tests assert, beyond the arithmetic.** §7.1's complaint about
+Nitrite's `FindPlan` is that it chooses an index "by whether it is unique and
+how many fields it covers", and so "routinely picks a unique index on a field
+the query barely constrains over a non-unique index that would eliminate 99 %
+of the collection". The test builds exactly that shape — `city` with 2 distinct
+values over 300 rows against `age` with 50 — and asserts `most_selective`
+picks `age`. Before `analyze` it asserts the method returns **nothing**, because
+§9 requires "no statistics" to be *choose some other way* rather than a guess.
+
+**Defect 37's bound is tested in both directions, which it had not been.** §9
+bounds the histogram in *bytes* rather than buckets, because a CKE key runs to
+kilobytes and `params.stats` is one cell of a copy-on-write B+tree: 64 bounds
+over 300 string keys measured 4734 B against a 4096 B page. The test uses
+200-byte keys, asserts the encoded size fits the budget, asserts the bucket
+count really was reduced — and asserts that the **last bound still equals
+`max_key`**, which is the difference between §9's remedy (drop alternate
+buckets) and the obvious wrong one (truncate). A negative control that
+truncates instead fails exactly that assertion and nothing else.
+
+**A control that could not fail, caught while writing it.** The first version
+asserted `histogram.len() == MAX_BUCKETS` for a generous budget. 500 entries at
+a quota of `ceil(500/64) = 8` gives **63** buckets, not 64 — `MAX_BUCKETS`
+bounds the count, it does not fix it. Asserting 64 would have been asserting an
+arithmetic accident of the corpus size.
+
+**And one test-harness fix.** `stall_test` is a wall-clock test that already
+reported rather than asserted on an unoptimized build, "because an unoptimized
+build is not the artifact the budget is about". Coverage instrumentation is the
+same case for the same reason — a counter increment per region, roughly 2× here
+— and it was failing every `cargo llvm-cov` run at 9 ms against an 8 ms budget,
+which meant **the Rust coverage report could not be produced at all**. It now
+detects `LLVM_PROFILE_FILE` and reports there too. The build-independent half —
+§5.2's bounded step, asserted in bytes — is still asserted on every build, which
+is what stops this from becoming a test that cannot fail.
+
+### 8.19 Phase 22 — the codec that saved nothing, measured
+
+Phase 20 implemented `01-container.md` §7's page codec in all three
+implementations, turned it on in every profile because the spec said to, and
+recorded a real defect on the way (Dart could not read a conforming compressed
+file at all). The **first thing the new cross-language benchmark measured was
+that the codec buys nothing**, and the reason is a property of the container
+rather than of LZ4.
+
+20 000 documents of §1's shape, `desktop`, `page_codec` at 0 and at 1:
+
+| | bytes to device | pages allocated | file bytes | seconds |
+|---|---|---|---|---|
+| `page_codec = 0` | 5 345 280 | 650 | 5 767 168 | 7.682 |
+| `page_codec = 1` | 5 345 280 | 650 | 5 767 168 | 7.680 |
+
+Identical in all three space columns. **A page is a fixed-size slot addressed
+by page id**, so a compressed page occupies the same slot and is written with
+the same `page_size`-byte `write_at`. Compressing it cannot save space and
+cannot save I/O; it can only cost CPU, and it leaks compressibility through the
+cleartext `payload_len` — the CRIME/BREACH shape §7's own security note
+describes.
+
+**The obvious repair does not work either.** Letting the page builder pack
+cells until the *compressed* payload reaches the cap is how block compression
+pays in a variable-block-size LSM. It cannot work here: a B+tree node must
+materialize into a `page_size` buffer to be navigated, so a payload that
+decompresses past `page_size − 40` cannot be read back at all. The fixed page
+is load-bearing for navigation, and it is what makes the codec inert.
+
+**What changed.** `page_codec` is now 0 in every profile, in the spec's table
+and in all three implementations, with the measurement written next to it. The
+write path stays — a writer may set the field deliberately, and another
+container shape may make it pay. The **read** path stays and is now guarded by
+a test in each implementation, because it is the half that has no natural
+exercise once nothing writes a compressed page: the only thing between a
+conforming file from a fourth SDK and "cell pointers overrun the payload" is a
+test that writes one on purpose.
+
+**Where §7 does pay, and why it is still not implemented.** The other half of
+§7 — value-log record compression, flagged in the segment header's `codec` at
+`04-segments.md` §6.2 offset 38 — saves real bytes, and for exactly the reason
+the page half does not: records are packed **back to back across page
+boundaries with no interior page headers**, so a record that compresses to half
+its size leaves the next record half a record earlier. It shrinks the log and,
+through `vlog_space_target_pct`, directly reduces how often GC runs.
+
+The design worked out for it, so the next attempt does not start cold: when a
+segment's `codec ≠ 0`, an unencrypted record carries `uvar plain_len` after
+`tree_id`, where 0 means "the block that follows is plaintext" and any other
+value is the decompressed length of the block — so §7's 12.5 % rule stays a
+per-record decision inside a per-segment codec, and a segment written at
+`codec = 0` is byte-identical to today's. The encrypted framing needs the
+length inside the encrypted unit (§7's compress-then-encrypt order puts it
+there), which is the part that needs care and is why this is written down
+rather than half-built.
+
+**It is deliberately not implemented, and that is recorded here rather than
+discovered later.** This project has now found the same shape four times —
+§14.5.2's page encryption, §13.9's statistics, §01.7's page codec, and the CLI
+— where code was *present and unreached* and nothing failed. Adding a fifth by
+specifying a format change and shipping three implementations that ignore it
+would be the same mistake with better paperwork.
+
+### 8.20 Phase 23 — a bounded scan that cost the whole tree
+
+The first thing the new benchmark's index row measured was **7 782 µs for a
+one-row index lookup** on 20 000 documents. Profiling it took one probe: the
+lookup read **2 pages** and returned **1 row**. All of the time was CPU.
+
+Rust's `scan_tree` collected every record of every segment into a `BTreeMap`
+and applied `lower` / `upper` to the **result**. So a lookup for one key walked
+all 20 000 index entries and all 20 000 data entries, every time. After pushing
+the bounds into the segment walk — seek to the lower bound, stop at the upper,
+and skip a segment whose manifest `[min_key, max_key]` cannot intersect the
+range — the same lookup is **44.7 µs**, a **174×** difference, with the same 2
+page reads and the same row.
+
+**Dart and Java never had it.** Dart seeks every segment cursor to `lower` and
+runs a k-way merge; Java's `Cursor` carries `lowUk`/`highUk` and prunes on the
+manifest's `minKey` first. This was a Rust-only defect, and `04-segments.md`
+§8's "cursors are mandatory" is the rule it broke.
+
+**Why nothing caught it, and it is the sharpest instance of this yet.** A scan
+that post-filters returns *exactly the same rows* as one that seeks. Once the
+segments are resident it reads *exactly the same number of pages*. So:
+
+- every correctness test passed, because the answers were right;
+- the **page-read counter** — the number this project elevates over wall time,
+  for good reasons, in `design/performance-model.md` §8 — read 2 in both cases;
+- the twelve-direction interop gate passed, because the files are identical;
+- and P10, whose whole subject is how many segments a read touches, is about
+  *point* reads and never looked at a range.
+
+The instrument the project trusts most was blind here, and the instrument it
+distrusts — wall time — was the only one that could see it. That is not an
+argument for gating on wall time; it is an argument for **having a counter that
+counts the right thing**. `Engine::scan_records_examined` is that counter now,
+and the regression test asserts on it with an unbounded control, because a
+bound of "under 200 records" on a counter that never moves would measure
+nothing.
+
+**Sixth instance of "a control that cannot fail".** The bounded assertion alone
+would pass on an engine whose scan counter was never incremented. The control
+scans the same tree unbounded and requires the counter to reach 20 000.
+
+**One near-miss worth recording.** The first version of the fix seeked to the
+segment's *first* cell when there was no lower bound. A segment holds the
+entries of every tree an L0 flush covered, ordered by
+`u32be(tree_id) || CKE(key)`, so that landed in whichever tree sorts first and
+the walk's "past this tree, stop" branch ended it immediately: an unbounded scan
+of an index tree returned **zero rows**. The sparse-index test caught it. Seek
+to the tree's own prefix, never to cell 0.
+
+### 8.21 Phase 24 — a data race the whole gate found and no test could
+
+Running `reference/conformance/interop/run.sh` in a loop, rather than once,
+produced:
+
+```
+java.lang.NullPointerException: Cannot assign field "color" because "this.root" is null
+   FAIL java could not mutate
+```
+
+about **one run in six**. `color` and `root` are `java.util.TreeMap.Entry`
+fields; that exception from `fixAfterInsertion` is the signature of a `TreeMap`
+two threads have corrupted. No such field exists anywhere in the Cryptand
+sources — the whole trace is inside the JDK, which is why grepping for it found
+nothing.
+
+**The race.** Two threads reach `Vlog`. The committer calls `append` from
+`Engine.commitBatch`, which takes **no structural lock**; the compactor calls
+`appendCold` from `Engine.compactOnce`, which holds `structure`. The shared
+state — the `hot` and `known` maps, each `Open`'s watermark bookkeeping, and its
+`completed` `TreeMap` — had no lock at all. `Vlog` contained the word
+`synchronized` zero times.
+
+**An NPE is the lucky outcome.** The same race silently drops a `completed`
+entry, which leaves the durable watermark short of what was actually written,
+which is a value-log record that no longer resolves. That is the value-log GC
+visibility failure — a live record collected because the watermark it is judged
+against never moved (defect 34 in §7's table) — reached by a different road.
+
+Fixed by synchronizing `Vlog`'s entry points on the instance. There is no
+lock-order inversion to worry about: `commitBatch` never takes `structure`, so
+the only nesting is `structure` then this monitor, always in that order. Ten
+consecutive gate runs clean afterwards.
+
+**Why 300 unit tests could not see it**, and this is the part worth keeping.
+The suite's engine tests are short. The committer and the compactor overlap on
+the same value log only when a database is large enough that compaction is
+still running while new commits arrive — which is what the interop fixture's
+400 documents with a 900-byte note every tenth row produces, and what a
+150-millisecond unit test does not. The gate was not written to find races; it
+found one because it is the only thing in the project that drives a *realistic*
+amount of work through a *complete* engine.
+
+**The lesson is about how the gate is run, not what it contains.** It had been
+run once per change since it was written, and it passes about five times in six.
+A gate whose failure rate is 1/6 and which is run once reports "pass" 83 % of
+the time on a broken build. `11-conformance.md` §6 should say to run it
+repeatedly, and the honest reading of every previous "the gate passes" in this
+document is *"it passed the time we ran it"*.
+
 ## 10. Is the trade right?
 
 Yes, and round two removed the condition that round one had to attach.

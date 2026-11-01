@@ -292,10 +292,87 @@ Per page and per value-log record, never per file.
   mixture and a codec may change without a rewrite.
 - Codec ids: `0` none, `1` **LZ4 block format** (raw block, no frame header;
   `payload_len` gives the decompressed size), `2` **Zstd** (raw block).
-- LZ4 is the default and the only codec a Level-0 implementation MUST support.
+- LZ4 is the only codec a Level-0 implementation MUST support **as a reader**.
   Zstd is feature bit `ZSTD`; a writer setting `page_codec = 2` MUST set it in
   `features_required`.
-- A page is stored compressed only if compression saves ≥ 12.5 % of the page.
+- **`page_codec` SHOULD be 0, and every profile now defaults it to 0.** An
+  earlier version of this section made LZ4 the default and
+  `12-profiles.md` §1 named it in every profile row. That was wrong, and it was
+  wrong for a reason that is a property of this container rather than of the
+  codec: **a page is a fixed-size slot addressed by page id**, so a compressed
+  page occupies the same slot and is written with the same `page_size`-byte
+  write. Compressing it cannot save space or I/O.
+
+  Measured, 20 000 documents of `design/performance-model.md` §1's shape, on
+  `desktop`, with `page_codec` at `0` and at `1`:
+
+  | | bytes to device | pages allocated | file bytes |
+  |---|---|---|---|
+  | `page_codec = 0` | 5 345 280 | 650 | 5 767 168 |
+  | `page_codec = 1` | 5 345 280 | 650 | 5 767 168 |
+
+  Identical in all three columns. Page compression in this container costs CPU
+  on every page write and every page read, leaks compressibility through the
+  cleartext `payload_len` (the CRIME/BREACH shape §7's security note already
+  describes), and buys nothing.
+
+  The obvious repair — let the page builder pack cells until the *compressed*
+  payload reaches the cap — does not work either: a B+tree node must
+  materialize into a `page_size` buffer to be navigated, so a payload that
+  decompresses past `page_size − 40` cannot be read back at all.
+
+  **A reader MUST still decode a compressed page**, because another SDK, a
+  future minor version, or a container with variable-size pages may write one,
+  and because refusing it turns a readable file into an unreadable one. That
+  read path is not optional and is where the real defect was: one reference
+  implementation ignored `flags.COMPRESSED` entirely and mis-decoded a
+  conforming file.
+
+  **Where the codec does pay is the value log**, and that is the next bullet.
+- A page is stored compressed only if compression saves ≥ 12.5 % **of the
+  payload it compresses** — `compressed + raw / 8 ≤ raw`. Measured against the
+  payload rather than the page, because the 40-byte header is never compressed
+  and including it would make the threshold depend on `page_size`.
+- **Only the decoder is normative.** Any conforming LZ4 block decompresses to
+  the same output whatever produced it, so a reader MUST decode every block in
+  `conformance/vectors/codec/lz4.json` and a **writer is not required to
+  reproduce those bytes**: three implementations compress the same page to
+  three different lengths and still read each other's files. This is the same
+  freedom `08-spatial.md` §2.3 gives the R-tree split algorithm, and for the
+  same reason — the format constrains the bytes a reader must understand, not
+  the search a writer performs (`00-conventions.md` §1.1).
+- A writer SHOULD honour LZ4's **end-of-block restrictions** — the last five
+  bytes of a block are literals, and the last match starts at least twelve
+  bytes before the end. A block that violates them is legal and every
+  bounds-checking decoder reads it, but the widely deployed *fast* decoders
+  take a shortcut that does not, and the whole point of writing an LZ4 block is
+  that somebody else's decoder reads it. The cost is a handful of literal bytes
+  on the tail of a page.
+- A decoder MUST refuse a block that decodes to anything other than exactly
+  `payload_len` bytes, and MUST bounds-check every literal length, match length
+  and match offset **before** using it. A short decode is not a truncated page,
+  it is a page whose tail the caller reads as zeros; and a decompressor is the
+  classic place to write past the end of a buffer on a length an attacker
+  chose (`14-security.md` §9). One reference implementation's LZ4 library took
+  the declared size as a capacity *hint* and returned a short buffer with no
+  error, which is exactly this failure.
+- **A page belonging to a multi-page extent is never independently
+  compressed.** An extent is a contiguous byte range — §3 gives its interior
+  pages no header at all — and a reader may hold the whole extent and parse
+  pages at fixed offsets rather than fetching them one at a time. Compressing a
+  page inside one moves every byte after its header without telling that
+  reader. The same applies to a value-log segment's head page, whose records
+  are appended into its own tail (`04-segments.md` §6.2), so its bytes are not
+  a payload that can be rewritten. Both are checkable from the header, and an
+  implementation SHOULD check them there rather than relying on which function
+  the caller reached: one reference implementation routed its extent writer
+  through its page writer and compressed a segment head, which the other two
+  then could not read.
+- Order is **compress, then encrypt** on write, and **verify checksum, decrypt,
+  then decompress** on read (`14-security.md` §5.2). A reader that cannot
+  decrypt a page MUST NOT attempt to decompress it: §5.1 keeps headers in the
+  clear precisely so a keyless reader can verify structure and checksums, and
+  such a reader sees `flags.COMPRESSED` set over bytes it cannot decrypt.
 
 **Compression before encryption leaks length.** `payload_len` is in the clear,
 so how well a page compressed is observable. Where an attacker can influence
@@ -303,9 +380,21 @@ some of a page's content and watch the file, that is the CRIME/BREACH shape.
 An implementation MUST offer `page_codec = 0` on an encrypted file and SHOULD
 default to it for a tree the application marks sensitive
 (`14-security.md` §7).
-- Value-log records are compressed individually, flagged in the segment header's
-  `codec`. Compressing individually (rather than per block) keeps a single-record
-  read to one decompression.
+- **Value-log records are compressed individually, flagged in the segment
+  header's `codec`** (`04-segments.md` §6.2, offset 38). Compressing
+  individually rather than per block keeps a single-record read to one
+  decompression.
+
+  This is the half of §7 that saves real bytes, and for the reason the page
+  half does not: records are packed **back to back across page boundaries with
+  no interior page headers**, so a record that compresses to half its size
+  leaves the next record half a record earlier. It shrinks the value log, and
+  through `vlog_space_target_pct` it directly reduces how often GC has to run.
+
+  It is **not implemented in any reference implementation**, and this sentence
+  is here so that the next person does not have to measure it again to find
+  that out. `design/tradeoff-analysis.md` §8.19 carries the measurement and the
+  design that was worked out for it.
 
 An implementation SHOULD apply a heavier codec to segments at the last level
 (cold, read-mostly, rarely rewritten) than to L0. The codec is per page, and

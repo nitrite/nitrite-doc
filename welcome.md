@@ -61,7 +61,7 @@ Nitrite database is an open-source project released under the terms of the [Apac
 
 ## 🤝 Support
 
-Give a ⭐️ if this project helped you! Please consider [donating](https://github.com/sponsors/anidotnet) to support the development and maintenance.
+[Give a ⭐️](https://github.com/nitrite/nitrite-java) if this project helped you! Please consider [donating](https://github.com/sponsors/anidotnet) to support the development and maintenance.
 
 ## 💬 Community
 

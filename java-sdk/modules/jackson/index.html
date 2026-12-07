@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849951850747">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849961108908">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -15,7 +15,7 @@
     <!-- Primary Meta Tags -->
     <title>Jackson Mapper Module | Nitrite</title>
     <meta name="title" content="Jackson Mapper Module | Nitrite">
-    <meta name="description" content="Nitrite provides a Jackson mapper module to convert Java objects to Document and vice-versa. The module is useful when you don't want to use the EntityConverter interface to map Java objects to Document and vice-versa.">
+    <meta name="description" content="How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://nitrite.dizitart.com/java-sdk/modules/jackson/index.html">
@@ -25,7 +25,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nitrite.dizitart.com/java-sdk/modules/jackson/index.html">
     <meta property="og:title" content="Jackson Mapper Module | Nitrite">
-    <meta property="og:description" content="Nitrite provides a Jackson mapper module to convert Java objects to Document and vice-versa. The module is useful when you don't want to use the EntityConverter interface to map Java objects to Document and vice-versa.">
+    <meta property="og:description" content="How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.">
     <meta property="og:site_name" content="Nitrite">
     <meta property="og:locale" content="en_US">
 
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://nitrite.dizitart.com/java-sdk/modules/jackson/index.html">
     <meta name="twitter:title" content="Jackson Mapper Module | Nitrite">
-    <meta name="twitter:description" content="Nitrite provides a Jackson mapper module to convert Java objects to Document and vice-versa. The module is useful when you don't want to use the EntityConverter interface to map Java objects to Document and vice-versa.">
+    <meta name="twitter:description" content="How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://nitrite.dizitart.com/java-sdk/modules/jackson.md">
@@ -41,13 +41,13 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849951850747" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849961108908" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../../../resources/js/search.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849951850747" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/search.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849961108908" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -215,6 +215,7 @@
 
                 <!-- Page content  -->
 <h1 id="jackson-mapper-module">Jackson Mapper Module</h1>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.</div>
 <p>Nitrite provides a Jackson mapper module to convert Java objects to <code translate="no" v-pre>Document</code> and vice-versa. The module is useful when you don&#x27;t want to use the <code translate="no" v-pre>EntityConverter</code> interface to map Java objects to <code translate="no" v-pre>Document</code> and vice-versa.</p>
 <h2 id="adding-jackson-mapper-module">Adding Jackson Mapper Module</h2>
 <p>Add the Jackson mapper module to your project:</p>

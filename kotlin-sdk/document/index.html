@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849951850747">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849961108908">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -15,7 +15,7 @@
     <!-- Primary Meta Tags -->
     <title>Document | Nitrite</title>
     <meta name="title" content="Document | Nitrite">
-    <meta name="description" content="Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.">
+    <meta name="description" content="How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://nitrite.dizitart.com/kotlin-sdk/document/index.html">
@@ -25,7 +25,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nitrite.dizitart.com/kotlin-sdk/document/index.html">
     <meta property="og:title" content="Document | Nitrite">
-    <meta property="og:description" content="Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.">
+    <meta property="og:description" content="How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.">
     <meta property="og:site_name" content="Nitrite">
     <meta property="og:locale" content="en_US">
 
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://nitrite.dizitart.com/kotlin-sdk/document/index.html">
     <meta name="twitter:title" content="Document | Nitrite">
-    <meta name="twitter:description" content="Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.">
+    <meta name="twitter:description" content="How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://nitrite.dizitart.com/kotlin-sdk/document.md">
@@ -41,13 +41,13 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849951850747" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849961108908" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../../resources/js/search.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849951850747" defer></script>
+    <script data-cfasync="false" src="../../resources/js/search.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849961108908" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -215,6 +215,7 @@
 
                 <!-- Page content  -->
 <h1 id="document">Document</h1>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.</div>
 <p>Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a <code translate="no" v-pre>String</code> and value can be anything including <code translate="no" v-pre>null</code>. Document is schema-less, which means you can store any kind of data in a document.</p>
 <p>Nitrite document supports nested document. That means, a value of a field can be another document. This allows you to create complex data structure.</p>
 <p>More details on document can be found <a href="../../java-sdk/document/index.html">here</a>.</p>

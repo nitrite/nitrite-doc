@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849951850747">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849961108908">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -15,7 +15,7 @@
     <!-- Primary Meta Tags -->
     <title>Filters | Nitrite</title>
     <meta name="title" content="Filters | Nitrite">
-    <meta name="description" content="Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.">
+    <meta name="description" content="How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://nitrite.dizitart.com/kotlin-sdk/filter/index.html">
@@ -25,7 +25,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nitrite.dizitart.com/kotlin-sdk/filter/index.html">
     <meta property="og:title" content="Filters | Nitrite">
-    <meta property="og:description" content="Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.">
+    <meta property="og:description" content="How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.">
     <meta property="og:site_name" content="Nitrite">
     <meta property="og:locale" content="en_US">
 
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://nitrite.dizitart.com/kotlin-sdk/filter/index.html">
     <meta name="twitter:title" content="Filters | Nitrite">
-    <meta name="twitter:description" content="Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.">
+    <meta name="twitter:description" content="How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://nitrite.dizitart.com/kotlin-sdk/filter.md">
@@ -41,13 +41,13 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849951850747" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849961108908" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../../resources/js/search.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849951850747" defer></script>
+    <script data-cfasync="false" src="../../resources/js/search.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849961108908" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -215,6 +215,7 @@
 
                 <!-- Page content  -->
 <h1 id="filters">Filters</h1>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.</div>
 <p>Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set. Filters are used in conjunction with the <code translate="no" v-pre>find</code> method. The <code translate="no" v-pre>find</code> method returns all documents in a collection that match the specified filtering criteria.</p>
 <p>More details on filters can be found <a href="../../java-sdk/filter/index.html">here</a>.</p>
 <h2 id="kotlin-api-for-filters">Kotlin API for Filters</h2>

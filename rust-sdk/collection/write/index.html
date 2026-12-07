@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849951850747">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849961108908">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -15,7 +15,7 @@
     <!-- Primary Meta Tags -->
     <title>Write Operations | Nitrite</title>
     <meta name="title" content="Write Operations | Nitrite">
-    <meta name="description" content="Collections support inserts, batch inserts, document updates, and removals. All write operations return a WriteResult containing the affected NitriteId values.">
+    <meta name="description" content="How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://nitrite.dizitart.com/rust-sdk/collection/write/index.html">
@@ -25,7 +25,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nitrite.dizitart.com/rust-sdk/collection/write/index.html">
     <meta property="og:title" content="Write Operations | Nitrite">
-    <meta property="og:description" content="Collections support inserts, batch inserts, document updates, and removals. All write operations return a WriteResult containing the affected NitriteId values.">
+    <meta property="og:description" content="How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.">
     <meta property="og:site_name" content="Nitrite">
     <meta property="og:locale" content="en_US">
 
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://nitrite.dizitart.com/rust-sdk/collection/write/index.html">
     <meta name="twitter:title" content="Write Operations | Nitrite">
-    <meta name="twitter:description" content="Collections support inserts, batch inserts, document updates, and removals. All write operations return a WriteResult containing the affected NitriteId values.">
+    <meta name="twitter:description" content="How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://nitrite.dizitart.com/rust-sdk/collection/write.md">
@@ -41,13 +41,13 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849951850747" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849961108908" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../../../resources/js/search.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849951850747" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849951850747" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/search.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849961108908" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849961108908" defer></script>
     <link href="../../../resources/css/katex.css?v=4.6.0" rel="stylesheet">
     <script id="katex-js" data-cfasync="false" src="../../../resources/js/katex.js?v=4.6.0" defer></script>
 </head>
@@ -217,6 +217,7 @@
 
                 <!-- Page content  -->
 <h1 id="write-operations">Write Operations</h1>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.</div>
 <p>Collections support inserts, batch inserts, document updates, and removals. All write operations return a <code translate="no" v-pre>WriteResult</code> containing the affected <code translate="no" v-pre>NitriteId</code> values.</p>
 <h2 id="insert-documents">Insert documents</h2>
 <p>Use <code translate="no" v-pre>insert()</code> for a single document and <code translate="no" v-pre>insert_many()</code> for a batch.</p>

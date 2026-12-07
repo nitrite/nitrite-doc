@@ -5,153 +5,153 @@
 ## Java Guides
 
 - [Getting Started in Java](https://nitrite.dizitart.com/java-sdk/getting-started.md): This guide will help you get started with Nitrite database. It will show you how to create a database, create a collection, insert documents, and query documents in Java.
-- [Nitrite Database](https://nitrite.dizitart.com/java-sdk/database.md): Nitrite database is a serverless, embedded, and self-contained Java NoSQL database. It is an open-source project that provides a simple API for persistent data storage.
-- [Document](https://nitrite.dizitart.com/java-sdk/document.md): Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.
+- [Nitrite Database](https://nitrite.dizitart.com/java-sdk/database.md): How to create, open and configure Nitrite, the embedded Java NoSQL database, either in-memory or on disk with the MVStore or RocksDB storage modules.
+- [Document](https://nitrite.dizitart.com/java-sdk/document.md): How Nitrite documents work in Java: schemaless, JSON-like field-value pairs with nested documents, the basic unit of data in the embedded NoSQL database.
 
 ### Nitrite Collection
 
-- [Introduction](https://nitrite.dizitart.com/java-sdk/collection/intro.md): NitriteCollection represents a named document collection stored in a Nitrite database. It persists documents in a Nitrite database. It is similar to a table in relational database or a collection in MongoDB.
-- [Write Operations](https://nitrite.dizitart.com/java-sdk/collection/write.md): Documents can be inserted into a collection using insert() method. It takes one or multiple Document objects as input parameter. It returns a WriteResult object.
-- [Read Operations](https://nitrite.dizitart.com/java-sdk/collection/read.md): You can search documents in a collection using find() method. There are several overloaded version of find() method using a filter or find options or both. You can also search a document using it's NitriteId.
-- [Indexing](https://nitrite.dizitart.com/java-sdk/collection/indexing.md): Indexing is a way to optimize the performance of a database by minimizing the number of disk accesses required when a query is processed. It is a data structure technique which is used to quickly locate and access the data in a database.
-- [Other Operations](https://nitrite.dizitart.com/java-sdk/collection/other.md): You can get the size of a collection using size() method. It returns the number of documents in the collection.
+- [Introduction](https://nitrite.dizitart.com/java-sdk/collection/intro.md): An introduction to NitriteCollection in Java: thread-safe named document collections in the Nitrite embedded NoSQL database, creating them and naming limits.
+- [Write Operations](https://nitrite.dizitart.com/java-sdk/collection/write.md): How to insert, update and remove documents in a Nitrite collection in Java, including WriteResult, NitriteId handling and automatic index updates.
+- [Read Operations](https://nitrite.dizitart.com/java-sdk/collection/read.md): How to read documents from a Nitrite collection in Java with find, filters, find options and getById, returning a DocumentCursor from the embedded database.
+- [Indexing](https://nitrite.dizitart.com/java-sdk/collection/indexing.md): How to create and manage unique, non-unique and full-text indexes on Nitrite collections in Java to speed up queries on one or more document fields.
+- [Other Operations](https://nitrite.dizitart.com/java-sdk/collection/other.md): Other Nitrite collection operations in Java, such as getting the size, clearing, dropping and checking whether a document collection is dropped.
 
 ### Object Repository
 
-- [Introduction](https://nitrite.dizitart.com/java-sdk/repository/intro.md): ObjectRepository provides a simple and type-safe API for storing and retrieving Java objects in a Nitrite database. It is built on top of NitriteCollection and provides a similar API for CRUD operations.
-- [Entity](https://nitrite.dizitart.com/java-sdk/repository/entity.md): An entity is a Java object that can be stored in a Nitrite database. An entity can be a simple POJO or a complex object with nested objects. Every entity in an ObjectRepository is actually converted to a Document before storing in the underlying NitriteCollection.
-- [NitriteMapper](https://nitrite.dizitart.com/java-sdk/repository/mapper.md): NitriteMapper is a simple and lightweight object mapper which can be used to map Java objects to Nitrite documents and vice-versa. Nitrite uses a NitriteMapper implementation to map Java entities to Nitrite documents and vice-versa while storing and retrieving objects from an ObjectRepository.
-- [Write Operations](https://nitrite.dizitart.com/java-sdk/repository/write.md): Entities can be inserted into a repository using insert() method. It takes one or multiple Java entities as input parameter. It returns a WriteResult object.
-- [Read Operations](https://nitrite.dizitart.com/java-sdk/repository/read.md): You can search entities in a repository using find() method. There are several overloaded version of find() method using a filter or find options or both. You can also search an entity using it's id.
-- [Indexing](https://nitrite.dizitart.com/java-sdk/repository/indexing.md): Indexing is a way to optimize the performance of a database by minimizing the number of disk accesses required when a query is processed. It is a data structure technique which is used to quickly locate and access the data in a database.
-- [Other Operations](https://nitrite.dizitart.com/java-sdk/repository/other.md): You can get the size of a repository using size() method. It returns the number of entities in the repository.
-- [Filters](https://nitrite.dizitart.com/java-sdk/filter.md): Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.
-- [Transaction](https://nitrite.dizitart.com/java-sdk/transaction.md): A transaction is a single logical unit of work which accesses and possibly modifies the contents of a database. Transactions access data using read and write operations.
-- [Schema Migration](https://nitrite.dizitart.com/java-sdk/migration.md): A migration is a set of changes to the schema that can be applied to a database. Migrations are used to keep the database schema up to date with the codebase.
+- [Introduction](https://nitrite.dizitart.com/java-sdk/repository/intro.md): An introduction to ObjectRepository in Java, the thread-safe, type-safe Nitrite API for storing Java objects, with class types, keys and EntityDecorator.
+- [Entity](https://nitrite.dizitart.com/java-sdk/repository/entity.md): How to define entities for Nitrite object repositories in Java with @Entity, @Id, @Index, @Indices and @InheritIndices, or with an EntityDecorator.
+- [NitriteMapper](https://nitrite.dizitart.com/java-sdk/repository/mapper.md): How NitriteMapper maps Java objects to Nitrite documents and back, using the default SimpleNitriteMapper and an EntityConverter for each class.
+- [Write Operations](https://nitrite.dizitart.com/java-sdk/repository/write.md): How to insert, update and remove entities in a Nitrite object repository in Java, including WriteResult, NitriteId fields and automatic index updates.
+- [Read Operations](https://nitrite.dizitart.com/java-sdk/repository/read.md): How to read entities from a Nitrite object repository in Java with find, filters, find options and getById, returning a typed Cursor of results.
+- [Indexing](https://nitrite.dizitart.com/java-sdk/repository/indexing.md): How to create and manage unique, non-unique and full-text indexes on Nitrite object repositories in Java, through entity annotations or the repository API.
+- [Other Operations](https://nitrite.dizitart.com/java-sdk/repository/other.md): Other Nitrite object repository operations in Java, such as getting the size, clearing, dropping and checking whether a repository is dropped.
+- [Filters](https://nitrite.dizitart.com/java-sdk/filter.md): How to query Nitrite collections and repositories in Java with filters, the FluentFilter where API, indexed fields and SpatialFluentFilter for spatial queries.
+- [Transaction](https://nitrite.dizitart.com/java-sdk/transaction.md): How to use transactions in Nitrite for Java: sessions, commit and rollback on collections and repositories in the embedded NoSQL database.
+- [Schema Migration](https://nitrite.dizitart.com/java-sdk/migration.md): How to run schema migrations in Nitrite for Java, using versioned Migration steps and instruction sets for the database, collections and repositories.
 
 ### Nitrite Modules
 
-- [Module System](https://nitrite.dizitart.com/java-sdk/modules/module-system.md): Nitrite is a modular database engine. The core functionality of Nitrite is provided by the nitrite module. The nitrite module is the only mandatory module for Nitrite.
+- [Module System](https://nitrite.dizitart.com/java-sdk/modules/module-system.md): How the Nitrite module system works in Java: NitriteModule and NitritePlugin, loading optional modules and replacing the default plugin implementations.
 
 #### Storage Modules
 
-- [Storage Module](https://nitrite.dizitart.com/java-sdk/modules/store-modules/store-modules.md): Nitrite provides a default storage module which is in-memory. It means all the data is stored in memory and is volatile. Once the application is closed, all the data is lost.
-- [MVStore Modules](https://nitrite.dizitart.com/java-sdk/modules/store-modules/mvstore.md): Nitrite provides a persistent storage module based on MVStore. MVStore is a pure Java key-value store database. It is a single file based database. It is very fast and lightweight.
-- [RocksDB Module](https://nitrite.dizitart.com/java-sdk/modules/store-modules/rocksdb.md): Nitrite provides a persistent storage module based on RocksDB. RocksDB is a persistent key-value store for fast storage. It is based on a log-structured merge-tree (LSM tree) data structure.
-- [Custom Storage Modules](https://nitrite.dizitart.com/java-sdk/modules/store-modules/custom.md): The beauty of Nitrite is that it is highly extensible. You can write your own storage module and use it with Nitrite. Nitrite provides a simple interface StoreModule to write your own storage module.
-- [Spatial Module](https://nitrite.dizitart.com/java-sdk/modules/spatial.md): Nitrite Spatial module provides support for spatial queries. The module uses JTS library for spatial operations.
-- [Jackson Mapper Module](https://nitrite.dizitart.com/java-sdk/modules/jackson.md): Nitrite provides a Jackson mapper module to convert Java objects to Document and vice-versa. The module is useful when you don't want to use the EntityConverter interface to map Java objects to Document and vice-versa.
+- [Storage Module](https://nitrite.dizitart.com/java-sdk/modules/store-modules/store-modules.md): An overview of storage modules for Nitrite in Java: the default in-memory store, the MVStore and RocksDB modules for persistence and custom stores.
+- [MVStore Modules](https://nitrite.dizitart.com/java-sdk/modules/store-modules/mvstore.md): How to add and configure the MVStore storage module so Nitrite, the embedded Java NoSQL database, persists data to a single file on disk.
+- [RocksDB Module](https://nitrite.dizitart.com/java-sdk/modules/store-modules/rocksdb.md): How to add and configure the RocksDB storage module so Nitrite, the embedded Java NoSQL database, persists data in an LSM-tree key-value store.
+- [Custom Storage Modules](https://nitrite.dizitart.com/java-sdk/modules/store-modules/custom.md): How to write a custom storage module for Nitrite in Java by implementing the StoreModule, NitriteStore, StoreConfig, NitriteMap and NitriteRTree interfaces.
+- [Spatial Module](https://nitrite.dizitart.com/java-sdk/modules/spatial.md): How to add and use the Nitrite Spatial module in Java with Maven or Gradle for spatial indexes and geometry queries, built on the JTS library.
+- [Jackson Mapper Module](https://nitrite.dizitart.com/java-sdk/modules/jackson.md): How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.
 
 ### Support
 
-- [Usage](https://nitrite.dizitart.com/java-sdk/support/installation.md): Nitrite provides some additional functionalities via nitrite-support library. You can use the library to enable encryption, import/export database, and database recovery.
-- [Import/Export](https://nitrite.dizitart.com/java-sdk/support/exchange.md): Nitrite provides import/export functionality via nitrite-support library. You can import/export your database to/from a file in JSON format. You can choose to import/export the entire database or a specific collection.
-- [Encryption](https://nitrite.dizitart.com/java-sdk/support/encryption.md): Nitrite provides encryption support via nitrite-support module. You can encrypt your data using a password. Nitrite provides an Encryptor interface to encrypt and decrypt data.
+- [Usage](https://nitrite.dizitart.com/java-sdk/support/installation.md): How to add the nitrite-support library to a Java project with Maven or Gradle for extra Nitrite features: encryption, import and export, and database recovery.
+- [Import/Export](https://nitrite.dizitart.com/java-sdk/support/exchange.md): How to export and import a Nitrite database in Java as JSON with the nitrite-support library, for the whole database or chosen collections and repositories.
+- [Encryption](https://nitrite.dizitart.com/java-sdk/support/encryption.md): How to encrypt data in Nitrite for Java with the nitrite-support module, using the password-based AESEncryptor or your own Encryptor implementation.
 
 ## Kotlin Guides
 
 - [Getting Started in Kotlin](https://nitrite.dizitart.com/kotlin-sdk/getting-started.md): This guide will help you get started with Nitrite database. It will show you how to create a database, create a collection, insert documents, and query documents in Kotlin.
-- [Nitrite Database](https://nitrite.dizitart.com/kotlin-sdk/database.md): Nitrite database is a serverless, embedded, and self-contained Java NoSQL database. It is an open-source project that provides a simple API for persistent data storage.
-- [Document](https://nitrite.dizitart.com/kotlin-sdk/document.md): Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.
-- [Nitrite Collection](https://nitrite.dizitart.com/kotlin-sdk/collection.md): NitriteCollection represents a named document collection stored in a Nitrite database. It persists documents in a Nitrite database. It is similar to a table in relational database or a collection in MongoDB.
-- [Object Repository](https://nitrite.dizitart.com/kotlin-sdk/repository.md): ObjectRepository provides a simple and type-safe API for storing and retrieving Kotlin/Java objects in a Nitrite database. It is built on top of NitriteCollection and provides a similar API for CRUD operations.
-- [Filters](https://nitrite.dizitart.com/kotlin-sdk/filter.md): Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.
-- [Transaction](https://nitrite.dizitart.com/kotlin-sdk/transaction.md): Nitrite supports transactional operations on its collections and repositories. A transaction can be committed or rolled back. Once a transaction is committed, all the changes are persisted to the disk.
-- [Potassium Nitrite Module](https://nitrite.dizitart.com/kotlin-sdk/kno2.md): Nitrite is a modular database engine, so is Potassium Nitrite. All Nitrite modules are compatible with Potassium Nitrite as well. More details about Nitrite modules can be found here.
+- [Nitrite Database](https://nitrite.dizitart.com/kotlin-sdk/database.md): How to create and open Nitrite, the embedded NoSQL database, in Kotlin with the Potassium Nitrite nitrite() builder, in-memory or on disk.
+- [Document](https://nitrite.dizitart.com/kotlin-sdk/document.md): How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.
+- [Nitrite Collection](https://nitrite.dizitart.com/kotlin-sdk/collection.md): How to work with Nitrite collections in Kotlin using Potassium Nitrite, which adds higher-order functions for inserting documents and creating indexes.
+- [Object Repository](https://nitrite.dizitart.com/kotlin-sdk/repository.md): How to use Nitrite object repositories in Kotlin with Potassium Nitrite higher-order functions, creating typed repositories by class type and key.
+- [Filters](https://nitrite.dizitart.com/kotlin-sdk/filter.md): How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.
+- [Transaction](https://nitrite.dizitart.com/kotlin-sdk/transaction.md): How to use Nitrite transactions in Kotlin with Potassium Nitrite builder functions for Session and Transaction, with commit and rollback.
+- [Potassium Nitrite Module](https://nitrite.dizitart.com/kotlin-sdk/kno2.md): How to load the Potassium Nitrite KNO2Module in Kotlin, which adds a Jackson based mapper and spatial indexing to the Nitrite embedded database.
 
 ## Rust Guides
 
 - [Getting Started in Rust](https://nitrite.dizitart.com/rust-sdk/getting-started.md): This guide walks through the Rust Nitrite crates, opening a database, working with collections, and creating typed repositories.
-- [Nitrite Database](https://nitrite.dizitart.com/rust-sdk/database.md): Nitrite is an embedded, serverless database. In the Rust SDK, the database handle is the Nitrite type and the entry point for configuration is Nitrite::builder().
-- [Document](https://nitrite.dizitart.com/rust-sdk/document.md): Document is Nitrite's schemaless record type. It stores string keys and Value entries, supports nested documents and arrays, and uses a lock-free persistent map internally so cloning is cheap.
+- [Nitrite Database](https://nitrite.dizitart.com/rust-sdk/database.md): How to create and configure Nitrite, the embedded NoSQL database, in Rust with Nitrite::builder(), either in-memory or persistent with Fjall storage.
+- [Document](https://nitrite.dizitart.com/rust-sdk/document.md): How Nitrite documents work in Rust: schemaless records with string keys, Value entries, nested documents and arrays, created with Document::new or doc!.
 
 ### Nitrite Collection
 
-- [Introduction](https://nitrite.dizitart.com/rust-sdk/collection/intro.md): A NitriteCollection stores schemaless Document values under a logical name. Collections are the most direct way to use Nitrite: you work with documents, filters, indexes, processors, and events without adding an entity layer.
-- [Write Operations](https://nitrite.dizitart.com/rust-sdk/collection/write.md): Collections support inserts, batch inserts, document updates, and removals. All write operations return a WriteResult containing the affected NitriteId values.
-- [Read Operations](https://nitrite.dizitart.com/rust-sdk/collection/read.md): Collections return DocumentCursor values for query results. In the current 0.4 line, the common find() cursor is streaming: it yields documents lazily and reset() rebuilds the query instead of replaying a cached snapshot.
-- [Indexing](https://nitrite.dizitart.com/rust-sdk/collection/indexing.md): Indexes accelerate collection queries at the cost of additional write-time maintenance. The core Rust SDK supports unique, non-unique, and core full-text indexes through IndexOptions helpers.
-- [Other Operations](https://nitrite.dizitart.com/rust-sdk/collection/other.md): Collections also expose metadata, lifecycle, event, and processing hooks through the shared PersistentCollection interface.
+- [Introduction](https://nitrite.dizitart.com/rust-sdk/collection/intro.md): An introduction to NitriteCollection in Rust: named collections of schemaless documents in the Nitrite embedded NoSQL database and when to use them.
+- [Write Operations](https://nitrite.dizitart.com/rust-sdk/collection/write.md): How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.
+- [Read Operations](https://nitrite.dizitart.com/rust-sdk/collection/read.md): How to read documents from a Nitrite collection in Rust with find and filters, using the streaming DocumentCursor of the embedded NoSQL database.
+- [Indexing](https://nitrite.dizitart.com/rust-sdk/collection/indexing.md): How to create unique, non-unique, full-text and compound indexes on Nitrite collections in Rust with IndexOptions helpers to speed up queries.
+- [Other Operations](https://nitrite.dizitart.com/rust-sdk/collection/other.md): Other Nitrite collection operations in Rust, including collection events, processors, metadata and lifecycle hooks from PersistentCollection.
 
 ### Object Repository
 
-- [Introduction](https://nitrite.dizitart.com/rust-sdk/repository/intro.md): An ObjectRepositoryT is Nitrite's typed persistence API. It stores Rust values as documents internally, but exposes typed CRUD and query operations at the call site.
-- [Entity](https://nitrite.dizitart.com/rust-sdk/repository/entity.md): NitriteEntity supplies repository metadata: the entity name, the repository ID definition, and any declared indexes. In day-to-day Rust code this is usually derived, not implemented by hand.
-- [Object Mapping](https://nitrite.dizitart.com/rust-sdk/repository/mapper.md): Rust Nitrite does not use the Java or Flutter NitriteMapper model. Instead, object mapping is part of the type contract: repositories require entities to implement Convertible, and repository metadata comes from NitriteEntity.
-- [Write Operations](https://nitrite.dizitart.com/rust-sdk/repository/write.md): Repository writes follow the same lifecycle as collection writes, but accept typed entities instead of raw Document values.
-- [Read Operations](https://nitrite.dizitart.com/rust-sdk/repository/read.md): Repository reads are the typed equivalent of collection reads. The result cursor converts each matching document back into your entity type lazily. In the current 0.4 line, the underlying find() cursor is streaming, so reset() reruns the query instead of replaying a cached snapshot.
-- [Indexing](https://nitrite.dizitart.com/rust-sdk/repository/indexing.md): Repositories can be indexed in two ways:
-- [Other Operations](https://nitrite.dizitart.com/rust-sdk/repository/other.md): Repositories inherit the same persistent-collection services as collections and also expose repository-specific helpers such as document_collection().
-- [Filters](https://nitrite.dizitart.com/rust-sdk/filter.md): The Rust SDK exposes a fluent filter DSL through field(...). Filters can be combined, negated, and reused across collections and repositories.
-- [Transaction](https://nitrite.dizitart.com/rust-sdk/transaction.md): Nitrite transactions are session-based. A Session owns one or more NitriteTransaction instances, and each transaction provides isolated collection and repository views until you commit or roll back.
-- [Schema Migration](https://nitrite.dizitart.com/rust-sdk/migration.md): Nitrite for Rust supports versioned schema evolution through Migration and InstructionSet. Migrations are registered on the builder and run when the stored schema version differs from the version you request with schema_version().
+- [Introduction](https://nitrite.dizitart.com/rust-sdk/repository/intro.md): An introduction to ObjectRepository in Rust, the typed Nitrite persistence API for CRUD and queries, and the traits that entities must implement.
+- [Entity](https://nitrite.dizitart.com/rust-sdk/repository/entity.md): How to define Nitrite repository entities in Rust with NitriteEntity, usually derived, to set the entity name, the ID field and declared indexes.
+- [Object Mapping](https://nitrite.dizitart.com/rust-sdk/repository/mapper.md): How object mapping works in Nitrite for Rust through the Convertible trait and derive macros, instead of the Java and Flutter NitriteMapper model.
+- [Write Operations](https://nitrite.dizitart.com/rust-sdk/repository/write.md): How to insert, batch insert, update and remove typed entities in a Nitrite object repository in Rust, following the same lifecycle as collection writes.
+- [Read Operations](https://nitrite.dizitart.com/rust-sdk/repository/read.md): How to read typed entities from a Nitrite object repository in Rust with get_by_id, find and filters, using a cursor that converts results lazily.
+- [Indexing](https://nitrite.dizitart.com/rust-sdk/repository/indexing.md): How to index Nitrite object repositories in Rust, declaring indexes on the entity with the derive macro or managing them through the repository handle.
+- [Other Operations](https://nitrite.dizitart.com/rust-sdk/repository/other.md): Other Nitrite object repository operations in Rust, such as the backing document_collection, events, processors and attributes from PersistentCollection.
+- [Filters](https://nitrite.dizitart.com/rust-sdk/filter.md): How to query Nitrite collections and repositories in Rust with the fluent field() filter DSL, covering equality, comparison, range and combined filters.
+- [Transaction](https://nitrite.dizitart.com/rust-sdk/transaction.md): How to use session-based transactions in Nitrite for Rust with with_session, isolated collection and repository views, commit and rollback.
+- [Schema Migration](https://nitrite.dizitart.com/rust-sdk/migration.md): How to run versioned schema migrations in Nitrite for Rust with Migration and InstructionSet, and how to upgrade Fjall storage from 0.10.x to 1.0.0.
 
 ### Nitrite Modules
 
-- [Module System](https://nitrite.dizitart.com/rust-sdk/modules/module-system.md): Nitrite for Rust is modular by design. Modules are how storage engines and specialized indexers are added to the core engine.
+- [Module System](https://nitrite.dizitart.com/rust-sdk/modules/module-system.md): How the Nitrite module system works in Rust: NitriteModule, NitritePluginProvider and PluginRegistrar for adding storage engines and indexers.
 
 #### Storage Modules
 
-- [Storage Module](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/store-modules.md): Nitrite for Rust always has a store backend. If you do not register one explicitly, the plugin manager loads the built-in in-memory store. If you need persistence, add a store module.
-- [Fjall Module](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/fjall.md): nitrite-fjall-adapter is the persistent store module in the current Rust Nitrite ecosystem. It uses Fjall as an embedded LSM-tree backend.
-- [Custom Storage Modules](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/custom.md): Nitrite's storage layer is public and extensible. If Fjall is not the right persistence strategy for your application, you can build a custom store module.
-- [Vector Store (ANN / RAG)](https://nitrite.dizitart.com/rust-sdk/modules/vector-store.md): The nitrite-vector crate turns Nitrite into an embedded vector database. It adds approximate-nearest-neighbour (ANN) indexes and a fluent kNN query
-- [Spatial Module](https://nitrite.dizitart.com/rust-sdk/modules/spatial.md): The nitrite-spatial crate adds spatial indexes and spatial filter builders for geometry-aware queries.
-- [Full-Text Search](https://nitrite.dizitart.com/rust-sdk/modules/full-text-search.md): The nitrite-tantivy-fts crate adds Tantivy-backed full-text indexing and a dedicated full-text query DSL.
+- [Storage Module](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/store-modules.md): An overview of storage modules for Nitrite in Rust: the built-in in-memory store, persistent Fjall storage through nitrite-fjall-adapter and custom stores.
+- [Fjall Module](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/fjall.md): How to add and configure nitrite-fjall-adapter, the persistent Fjall 3 LSM-tree storage module for Nitrite, the embedded NoSQL database for Rust.
+- [Custom Storage Modules](https://nitrite.dizitart.com/rust-sdk/modules/store-modules/custom.md): How to build a custom storage module for Nitrite in Rust using the public StoreModule and NitriteStoreProvider traits when Fjall is not the right fit.
+- [Vector Store (ANN / RAG)](https://nitrite.dizitart.com/rust-sdk/modules/vector-store.md): How to use the nitrite-vector crate to turn Nitrite into an embedded vector database in Rust, with ANN indexes, kNN queries and a RagStore for RAG.
+- [Spatial Module](https://nitrite.dizitart.com/rust-sdk/modules/spatial.md): How to add and use the nitrite-spatial crate in Rust for spatial indexes and spatial filter builders that run geometry-aware queries in Nitrite.
+- [Full-Text Search](https://nitrite.dizitart.com/rust-sdk/modules/full-text-search.md): How to add full-text search to Nitrite in Rust with the nitrite-tantivy-fts crate, which provides Tantivy-backed indexes and a full-text query DSL.
 
 ### Support
 
-- [Usage](https://nitrite.dizitart.com/rust-sdk/support/installation.md): Unlike the Java and Flutter SDKs, the Rust SDK does not have a separate nitrite-support package. Instead, functionality is split into focused crates.
+- [Usage](https://nitrite.dizitart.com/rust-sdk/support/installation.md): How to install Nitrite for Rust with cargo: the core nitrite crate, nitrite-derive and the optional crates for storage, spatial and full-text search.
 
 ## Flutter Guides
 
 - [Getting Started in Flutter](https://nitrite.dizitart.com/flutter-sdk/getting-started.md): This guide will help you get started with Nitrite database. It will show you how to create a database, create a collection, insert documents, and query documents in Flutter.
-- [Database](https://nitrite.dizitart.com/flutter-sdk/database.md): Nitrite database is a serverless, embedded, and self-contained database for Flutter. It is an open-source project that provides a simple API for persistent data storage.
-- [Document](https://nitrite.dizitart.com/flutter-sdk/document.md): Document is the basic unit of data in Nitrite database. It is a JSON like field-value pairs. The field is always a String and value can be anything including null.
+- [Database](https://nitrite.dizitart.com/flutter-sdk/database.md): How to create, open and configure a Nitrite embedded NoSQL database in Flutter and Dart, either in-memory or on disk with the Hive storage module.
+- [Document](https://nitrite.dizitart.com/flutter-sdk/document.md): How Nitrite documents work in Flutter and Dart: schemaless, JSON-like field-value pairs with nested documents, the basic unit of data in the database.
 
 ### Nitrite Collection
 
-- [Introduction](https://nitrite.dizitart.com/flutter-sdk/collection/intro.md): NitriteCollection represents a named document collection stored in a Nitrite database. It persists documents in a Nitrite database. It is similar to a table in relational database or a collection in MongoDB.
-- [Write Operations](https://nitrite.dizitart.com/flutter-sdk/collection/write.md): Documents can be inserted into a collection using insert() or insertMany() methods. It takes one or multiple Document objects as input parameter respectively.
-- [Read Operations](https://nitrite.dizitart.com/flutter-sdk/collection/read.md): You can search documents in a collection using find() method. There are several ways of using find() method using a filter or find options or both. You can also search a document using it's NitriteId.
-- [Indexing](https://nitrite.dizitart.com/flutter-sdk/collection/indexing.md): Indexing is a way to optimize the performance of a database by minimizing the number of disk accesses required when a query is processed. It is a data structure technique which is used to quickly locate and access the data in a database.
-- [Other Operations](https://nitrite.dizitart.com/flutter-sdk/collection/other.md): You can get the size of a collection using size getter. It returns a future of the number of documents in the collection.
+- [Introduction](https://nitrite.dizitart.com/flutter-sdk/collection/intro.md): An introduction to NitriteCollection in Flutter and Dart: creating named document collections in the Nitrite embedded NoSQL database and naming limits.
+- [Write Operations](https://nitrite.dizitart.com/flutter-sdk/collection/write.md): How to insert, update and remove documents in a Nitrite collection in Flutter and Dart, including WriteResult, NitriteId handling and index updates.
+- [Read Operations](https://nitrite.dizitart.com/flutter-sdk/collection/read.md): How to read documents from a Nitrite collection in Flutter and Dart with find, filters, find options and getById on the embedded NoSQL database.
+- [Indexing](https://nitrite.dizitart.com/flutter-sdk/collection/indexing.md): How to create and manage unique, non-unique and full-text indexes on Nitrite collections in Flutter and Dart to speed up queries on one or more fields.
+- [Other Operations](https://nitrite.dizitart.com/flutter-sdk/collection/other.md): Other Nitrite collection operations in Flutter and Dart, such as getting the size, clearing, dropping and checking whether a document collection is dropped.
 
 ### Object Repository
 
-- [Introduction](https://nitrite.dizitart.com/flutter-sdk/repository/intro.md): ObjectRepository provides a simple and type-safe API for storing and retrieving Dart objects in a Nitrite database. It is built on top of NitriteCollection and provides a similar API for CRUD operations.
-- [Code Generator](https://nitrite.dizitart.com/flutter-sdk/repository/codegen.md): Nitrite provides Dart build system builders to extract metadata and generate code for entity classes which is used by ObjectRepository. The builders generate code when they find a class annotated with some Nitrite specific annotations.
-- [Entity](https://nitrite.dizitart.com/flutter-sdk/repository/entity.md): An entity is a Dart object that can be stored in a collection. An entity can be a simple class with a few fields or a complex class with nested objects. Every entity in an ObjectRepository is actually converted to a Document before storing in the underlying NitriteCollection.
-- [NitriteMapper](https://nitrite.dizitart.com/flutter-sdk/repository/mapper.md): NitriteMapper is a simple and lightweight object mapper which can be used to map Dart objects to Nitrite documents and vice-versa. Nitrite uses a NitriteMapper implementation to map Dart entities to Nitrite documents and vice-versa while storing and retrieving objects from an ObjectRepository.
-- [Write Operations](https://nitrite.dizitart.com/flutter-sdk/repository/write.md): Entities can be inserted into a repository using insert() or insertMay() method. It takes one or multiple Dart entities as input parameter respectively. It returns a future of WriteResult object.
-- [Read Operations](https://nitrite.dizitart.com/flutter-sdk/repository/read.md): You can search entities in a repository using find() method. There are several ways of using find() method using a filter or find options or both. You can also search an entity using it's id.
-- [Indexing](https://nitrite.dizitart.com/flutter-sdk/repository/indexing.md): Indexing is a way to optimize the performance of a database by minimizing the number of disk accesses required when a query is processed. It is a data structure technique which is used to quickly locate and access the data in a database.
-- [Other Operations](https://nitrite.dizitart.com/flutter-sdk/repository/other.md): You can get the size of a repository using size getter. It returns a future of the number of entities in the repository.
-- [Filters](https://nitrite.dizitart.com/flutter-sdk/filter.md): Filters are used to specify the criteria used to select documents from a collection or repository. It provides a way to specify conditions that the documents must meet to be included in the result set.
-- [Transaction](https://nitrite.dizitart.com/flutter-sdk/transaction.md): A transaction is a single logical unit of work which accesses and possibly modifies the contents of a database. Transactions access data using read and write operations.
-- [Schema Migration](https://nitrite.dizitart.com/flutter-sdk/migration.md): A migration is a set of changes to the schema that can be applied to a database. Migrations are used to keep the database schema up to date with the codebase.
+- [Introduction](https://nitrite.dizitart.com/flutter-sdk/repository/intro.md): An introduction to ObjectRepository in Flutter and Dart, the type-safe Nitrite API for storing Dart objects, with class types, keys and EntityDecorator.
+- [Code Generator](https://nitrite.dizitart.com/flutter-sdk/repository/codegen.md): How to use the Nitrite code generator in Flutter and Dart with build_runner to generate entity metadata and converters for ObjectRepository.
+- [Entity](https://nitrite.dizitart.com/flutter-sdk/repository/entity.md): How to define entities for Nitrite object repositories in Flutter and Dart with the @Entity, @Id and @Index annotations and generated mixins.
+- [NitriteMapper](https://nitrite.dizitart.com/flutter-sdk/repository/mapper.md): How NitriteMapper maps Dart objects to Nitrite documents in Flutter, using SimpleNitriteMapper and EntityConverter, written by hand or generated.
+- [Write Operations](https://nitrite.dizitart.com/flutter-sdk/repository/write.md): How to insert, update and remove entities in a Nitrite object repository in Flutter and Dart, including WriteResult and automatic index updates.
+- [Read Operations](https://nitrite.dizitart.com/flutter-sdk/repository/read.md): How to read entities from a Nitrite object repository in Flutter and Dart with find, filters, find options and getById on the embedded NoSQL database.
+- [Indexing](https://nitrite.dizitart.com/flutter-sdk/repository/indexing.md): How to create and manage unique, non-unique and full-text indexes on Nitrite object repositories in Flutter and Dart, through annotations or the API.
+- [Other Operations](https://nitrite.dizitart.com/flutter-sdk/repository/other.md): Other Nitrite object repository operations in Flutter and Dart, such as getting the size, clearing, dropping and checking whether a repository is dropped.
+- [Filters](https://nitrite.dizitart.com/flutter-sdk/filter.md): How to query Nitrite collections and repositories in Flutter and Dart with filters, the fluent where API, indexed fields and spatial filters.
+- [Transaction](https://nitrite.dizitart.com/flutter-sdk/transaction.md): How to use transactions in Nitrite for Flutter and Dart: sessions, commit and rollback on collections and repositories in the embedded NoSQL database.
+- [Schema Migration](https://nitrite.dizitart.com/flutter-sdk/migration.md): How to run schema migrations in Nitrite for Flutter and Dart with versioned Migration steps for the database, collections and repositories.
 
 ### Nitrite Modules
 
-- [Module System](https://nitrite.dizitart.com/flutter-sdk/modules/module-system.md): Nitrite is a modular database engine. The core functionality of Nitrite is provided by the nitrite module. The nitrite module is the only mandatory module for Nitrite.
+- [Module System](https://nitrite.dizitart.com/flutter-sdk/modules/module-system.md): How the Nitrite module system works in Flutter and Dart: NitriteModule and NitritePlugin, loading optional modules and replacing default plugins.
 
 #### Storage Modules
 
-- [Storage Module](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/store-modules.md): Nitrite provides a default storage module which is in-memory. It means all the data is stored in memory and is volatile. Once the application is closed, all the data is lost.
-- [Hive Modules](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/hive.md): Nitrite provides a persistent storage module based on Hive. Hive is a lightweight and blazing fast, file based key-value store written in pure Dart.
-- [Custom Storage Modules](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/custom.md): The beauty of Nitrite is that it is highly extensible. You can write your own storage module and use it with Nitrite. Nitrite provides a simple interface StoreModule to write your own storage module.
-- [Spatial Module](https://nitrite.dizitart.com/flutter-sdk/modules/spatial.md): Nitrite Spatial module provides support for spatial queries. The module uses JTS port of the dart package dart_jts for spatial operations.
+- [Storage Module](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/store-modules.md): An overview of storage modules for Nitrite in Flutter and Dart: the default in-memory store, the Hive module for persistence and custom stores.
+- [Hive Modules](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/hive.md): How to add and configure the Hive storage module so Nitrite, the embedded NoSQL database for Flutter and Dart, persists data to a file on disk.
+- [Custom Storage Modules](https://nitrite.dizitart.com/flutter-sdk/modules/store-modules/custom.md): How to write a custom storage module for Nitrite in Flutter and Dart by implementing StoreModule, NitriteStore, NitriteMap and NitriteRTree.
+- [Spatial Module](https://nitrite.dizitart.com/flutter-sdk/modules/spatial.md): How to add and use the Nitrite Spatial module in Flutter and Dart for spatial indexes and geometry queries, built on the dart_jts port of JTS.
 
 ### Support
 
-- [Usage](https://nitrite.dizitart.com/flutter-sdk/support/installation.md): Nitrite provides some additional functionalities via nitrite-support library. You can use the library to enable encryption, import/export database etc.
-- [Import/Export](https://nitrite.dizitart.com/flutter-sdk/support/exchange.md): Nitrite provides import/export functionality via nitrite-support library. You can import/export your database to/from a file in JSON format. You can choose to import/export the entire database or a specific collection.
-- [Encryption](https://nitrite.dizitart.com/flutter-sdk/support/encryption.md): Nitrite provides field level encryption support via nitrite-support module. You can encrypt your data using with or without a password.
+- [Usage](https://nitrite.dizitart.com/flutter-sdk/support/installation.md): How to add the nitrite_support library to a Flutter or Dart project to get extra Nitrite features such as encryption and database import and export.
+- [Import/Export](https://nitrite.dizitart.com/flutter-sdk/support/exchange.md): How to export and import a Nitrite database in Flutter and Dart as JSON with the nitrite_support library, for the whole database or chosen collections.
+- [Encryption](https://nitrite.dizitart.com/flutter-sdk/support/encryption.md): How to encrypt document fields in Nitrite for Flutter and Dart with the nitrite_support library and StringFieldEncryptionProcessor, with or without a password.
 
 ## Examples
 
-- [Rust Examples](https://nitrite.dizitart.com/examples/rust.md): Here we discuss a Rust project tracker example that exercises most of Nitrite Rust's current feature set. It uses a Fjall-backed database for persistence,
-- [Java Examples](https://nitrite.dizitart.com/examples/java.md): Here we discuss about an Android todo application using Nitrite database. It uses nitrite as a file based storage engine. It demonstrates the use of Nitrite database in an Android application.
-- [Flutter Examples](https://nitrite.dizitart.com/examples/flutter.md): Here we discuss about a flutter todo application using Nitrite database. It uses nitrite as a file based storage engine. It also uses Riverpod for state management.
+- [Rust Examples](https://nitrite.dizitart.com/examples/rust.md): A Rust project tracker example for Nitrite, the embedded NoSQL database, using Fjall storage, typed repositories, indexes, spatial and full-text search.
+- [Java Examples](https://nitrite.dizitart.com/examples/java.md): An Android todo app example in Java that uses Nitrite, the embedded NoSQL database, with MVStore file storage and the ProGuard rules it needs.
+- [Flutter Examples](https://nitrite.dizitart.com/examples/flutter.md): A Flutter todo app example built on Nitrite, the embedded NoSQL database for Dart, using Hive file storage, Riverpod and the code generator.
 - [Showcase](https://nitrite.dizitart.com/showcase.md): If you are using Nitrite Database in your application, submit your showcase through the hosted Google Form below. This keeps the documentation site static, does not require a GitHub account, and does not expose a maintainer email address on the page.
-- [Frequently Asked Questions](https://nitrite.dizitart.com/faq.md): Nitrite is a server-less embedded database ideal for desktop, mobile or small web applications. It's an open source, self-contained database. It supports both in-memory and file based persistent store.
+- [Frequently Asked Questions](https://nitrite.dizitart.com/faq.md): Frequently asked questions about Nitrite, the embedded NoSQL document database for Java and Flutter: what it is, where it runs and how it differs from SQLite.

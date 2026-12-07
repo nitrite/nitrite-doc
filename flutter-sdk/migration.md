@@ -1,5 +1,5 @@
 ---
-description: 'How to run schema migrations in Nitrite for Flutter and Dart with versioned Migration steps and instruction sets for the database, collections and repositories.'
+description: 'How to run schema migrations in Nitrite for Flutter and Dart with versioned Migration steps for the database, collections and repositories.'
 label: Schema Migration
 icon: versions
 order: 10

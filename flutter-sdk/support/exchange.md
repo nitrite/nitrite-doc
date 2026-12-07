@@ -1,4 +1,5 @@
 ---
+description: 'How to export and import a Nitrite database in Flutter and Dart as JSON with the nitrite_support library, for the whole database or chosen collections.'
 label: Import/Export
 icon: arrow-switch
 order: 2

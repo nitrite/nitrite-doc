@@ -1,4 +1,5 @@
 ---
+description: 'How object mapping works in Nitrite for Rust through the Convertible trait and derive macros, instead of the Java and Flutter NitriteMapper model.'
 label: Object Mapping
 icon: workflow
 order: 15

@@ -1,4 +1,5 @@
 ---
+description: 'How to insert, batch insert, update and remove documents in a Nitrite collection in Rust, with WriteResult holding the affected NitriteId values.'
 label: Write Operations
 icon: pencil
 order: 16

@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to NitriteCollection in Rust: named collections of schemaless documents in the Nitrite embedded NoSQL database and when to use them.'
 label: Introduction
 icon: stack
 order: 17

@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to ObjectRepository in Java, the thread-safe, type-safe Nitrite API for storing Java objects, with class types, keys and EntityDecorator.'
 label: Introduction
 icon: info
 order: 17

@@ -1,4 +1,5 @@
 ---
+description: 'How to write Nitrite query filters in Kotlin with Potassium Nitrite infix functions and KProperty extensions, such as eq on a field or a property.'
 label: Filters
 icon: filter
 order: 12

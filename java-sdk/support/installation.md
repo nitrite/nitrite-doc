@@ -1,4 +1,5 @@
 ---
+description: 'How to add the nitrite-support library to a Java project with Maven or Gradle for extra Nitrite features: encryption, import and export, and database recovery.'
 label: Usage
 icon: code
 order: 3

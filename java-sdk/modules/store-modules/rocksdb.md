@@ -1,4 +1,5 @@
 ---
+description: 'How to add and configure the RocksDB storage module so Nitrite, the embedded Java NoSQL database, persists data in an LSM-tree key-value store.'
 label: RocksDB Module
 icon: check-circle
 order: 2

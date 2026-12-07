@@ -1,4 +1,5 @@
 ---
+description: 'How to read documents from a Nitrite collection in Rust with find and filters, using the streaming DocumentCursor of the embedded NoSQL database.'
 label: Read Operations
 icon: search
 order: 15

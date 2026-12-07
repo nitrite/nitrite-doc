@@ -1,4 +1,5 @@
 ---
+description: 'How Nitrite documents work in Java: schemaless, JSON-like field-value pairs with nested documents, the basic unit of data in the embedded NoSQL database.'
 label: Document
 icon: project-roadmap
 order: 18

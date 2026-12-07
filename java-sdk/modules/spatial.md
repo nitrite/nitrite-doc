@@ -1,4 +1,5 @@
 ---
+description: 'How to add and use the Nitrite Spatial module in Java with Maven or Gradle for spatial indexes and geometry queries, built on the JTS library.'
 label: Spatial Module
 icon: location
 order: 2

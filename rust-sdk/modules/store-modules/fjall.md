@@ -1,4 +1,5 @@
 ---
+description: 'How to add and configure nitrite-fjall-adapter, the persistent Fjall 3 LSM-tree storage module for Nitrite, the embedded NoSQL database for Rust.'
 label: Fjall Module
 icon: database
 order: 2

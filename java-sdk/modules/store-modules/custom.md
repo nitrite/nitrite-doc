@@ -1,4 +1,5 @@
 ---
+description: 'How to write a custom storage module for Nitrite in Java by implementing the StoreModule, NitriteStore, StoreConfig, NitriteMap and NitriteRTree interfaces.'
 label: Custom Storage Modules
 icon: check-circle
 order: 1

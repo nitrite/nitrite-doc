@@ -1,4 +1,5 @@
 ---
+description: 'How to query Nitrite collections and repositories in Flutter and Dart with filters, the fluent where API, indexed fields and spatial filters.'
 label: Filters
 icon: filter
 order: 15

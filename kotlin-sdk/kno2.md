@@ -1,4 +1,5 @@
 ---
+description: 'How to load the Potassium Nitrite KNO2Module in Kotlin, which adds a Jackson based mapper and spatial indexing to the Nitrite embedded database.'
 label: Potassium Nitrite Module
 icon: briefcase
 order: 8

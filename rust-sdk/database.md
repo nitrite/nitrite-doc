@@ -1,4 +1,5 @@
 ---
+description: 'How to create and configure Nitrite, the embedded NoSQL database, in Rust with Nitrite::builder(), either in-memory or persistent with Fjall storage.'
 icon: database
 label: Nitrite Database
 order: 19

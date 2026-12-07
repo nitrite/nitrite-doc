@@ -1,4 +1,5 @@
 ---
+description: 'How to write a custom storage module for Nitrite in Flutter and Dart by implementing StoreModule, NitriteStore, NitriteMap and NitriteRTree.'
 label: Custom Storage Modules
 icon: check-circle
 order: 1

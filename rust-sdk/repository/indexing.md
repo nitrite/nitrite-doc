@@ -1,4 +1,5 @@
 ---
+description: 'How to index Nitrite object repositories in Rust, declaring indexes on the entity with the derive macro or managing them through the repository handle.'
 label: Indexing
 icon: list-unordered
 order: 12

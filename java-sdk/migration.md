@@ -1,4 +1,5 @@
 ---
+description: 'How to run schema migrations in Nitrite for Java, using versioned Migration steps and instruction sets for the database, collections and repositories.'
 label: Schema Migration
 icon: versions
 order: 10

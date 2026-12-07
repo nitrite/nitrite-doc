@@ -1,4 +1,5 @@
 ---
+description: 'How to create, open and configure a Nitrite embedded NoSQL database in Flutter and Dart, either in-memory or on disk with the Hive storage module.'
 icon: database
 label: Database
 order: 19

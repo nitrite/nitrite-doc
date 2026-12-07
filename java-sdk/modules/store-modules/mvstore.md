@@ -1,4 +1,5 @@
 ---
+description: 'How to add and configure the MVStore storage module so Nitrite, the embedded Java NoSQL database, persists data to a single file on disk.'
 label: MVStore Modules
 icon: check-circle
 order: 3

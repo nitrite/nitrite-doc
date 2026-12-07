@@ -1,4 +1,5 @@
 ---
+description: 'How to add and use the nitrite-spatial crate in Rust for spatial indexes and spatial filter builders that run geometry-aware queries in Nitrite.'
 label: Spatial Module
 icon: globe
 order: 2

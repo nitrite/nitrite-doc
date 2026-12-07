@@ -1,4 +1,5 @@
 ---
+description: 'How to add the nitrite_support library to a Flutter or Dart project to get extra Nitrite features such as encryption and database import and export.'
 label: Usage
 icon: code
 order: 3

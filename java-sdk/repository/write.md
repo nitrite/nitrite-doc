@@ -1,4 +1,5 @@
 ---
+description: 'How to insert, update and remove entities in a Nitrite object repository in Java, including WriteResult, NitriteId fields and automatic index updates.'
 label: Write Operations
 icon: pencil
 order: 14

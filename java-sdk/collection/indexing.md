@@ -1,4 +1,5 @@
 ---
+description: 'How to create and manage unique, non-unique and full-text indexes on Nitrite collections in Java to speed up queries on one or more document fields.'
 label: Indexing
 icon: list-ordered
 order: 14

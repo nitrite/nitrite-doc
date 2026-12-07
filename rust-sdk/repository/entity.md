@@ -1,4 +1,5 @@
 ---
+description: 'How to define Nitrite repository entities in Rust with NitriteEntity, usually derived, to set the entity name, the ID field and declared indexes.'
 label: Entity
 icon: id-badge
 order: 16

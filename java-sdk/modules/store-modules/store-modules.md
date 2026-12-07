@@ -1,4 +1,5 @@
 ---
+description: 'An overview of storage modules for Nitrite in Java: the default in-memory store, the MVStore and RocksDB modules for persistence and custom stores.'
 label: Storage Module
 icon: database
 order: 4

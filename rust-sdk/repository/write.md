@@ -1,4 +1,5 @@
 ---
+description: 'How to insert, batch insert, update and remove typed entities in a Nitrite object repository in Rust, following the same lifecycle as collection writes.'
 label: Write Operations
 icon: pencil
 order: 14

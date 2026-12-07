@@ -1,4 +1,5 @@
 ---
+description: 'How to create and open Nitrite, the embedded NoSQL database, in Kotlin with the Potassium Nitrite nitrite() builder, in-memory or on disk.'
 icon: database
 label: Nitrite Database
 order: 19

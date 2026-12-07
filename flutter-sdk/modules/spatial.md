@@ -1,4 +1,5 @@
 ---
+description: 'How to add and use the Nitrite Spatial module in Flutter and Dart for spatial indexes and geometry queries, built on the dart_jts port of JTS.'
 label: Spatial Module
 icon: location
 order: 2

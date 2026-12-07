@@ -1,4 +1,5 @@
 ---
+description: 'How to create and manage unique, non-unique and full-text indexes on Nitrite collections in Flutter and Dart to speed up queries on one or more fields.'
 label: Indexing
 icon: list-ordered
 order: 14

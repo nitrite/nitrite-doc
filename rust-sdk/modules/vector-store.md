@@ -1,4 +1,5 @@
 ---
+description: 'How to use the nitrite-vector crate to turn Nitrite into an embedded vector database in Rust, with ANN indexes, kNN queries and a RagStore for RAG.'
 label: Vector Store (ANN / RAG)
 icon: graph
 order: 3

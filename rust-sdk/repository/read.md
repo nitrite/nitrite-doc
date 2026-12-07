@@ -1,4 +1,5 @@
 ---
+description: 'How to read typed entities from a Nitrite object repository in Rust with get_by_id, find and filters, using a cursor that converts results lazily.'
 label: Read Operations
 icon: search
 order: 13

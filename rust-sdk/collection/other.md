@@ -1,4 +1,5 @@
 ---
+description: 'Other Nitrite collection operations in Rust, including collection events, processors, metadata and lifecycle hooks from PersistentCollection.'
 label: Other Operations
 icon: tools
 order: 13

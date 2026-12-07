@@ -1,4 +1,5 @@
 ---
+description: 'How to query Nitrite collections and repositories in Java with filters, the FluentFilter where API, indexed fields and SpatialFluentFilter for spatial queries.'
 label: Filters
 icon: filter
 order: 15

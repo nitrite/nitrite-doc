@@ -1,4 +1,5 @@
 ---
+description: 'An overview of storage modules for Nitrite in Rust: the built-in in-memory store, persistent Fjall storage through nitrite-fjall-adapter and custom stores.'
 label: Storage Module
 icon: database
 order: 4

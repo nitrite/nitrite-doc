@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to ObjectRepository in Rust, the typed Nitrite persistence API for CRUD and queries, and the traits that entities must implement.'
 label: Introduction
 icon: container
 order: 17

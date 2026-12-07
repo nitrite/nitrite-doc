@@ -1,4 +1,5 @@
 ---
+description: 'How Nitrite documents work in Flutter and Dart: schemaless, JSON-like field-value pairs with nested documents, the basic unit of data in the database.'
 label: Document
 icon: project-roadmap
 order: 18

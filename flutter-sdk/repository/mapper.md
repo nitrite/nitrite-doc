@@ -1,4 +1,5 @@
 ---
+description: 'How NitriteMapper maps Dart objects to Nitrite documents in Flutter, using SimpleNitriteMapper and EntityConverter, written by hand or generated.'
 label: NitriteMapper
 icon: workflow
 order: 14

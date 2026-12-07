@@ -1,4 +1,5 @@
 ---
+description: 'Other Nitrite object repository operations in Flutter and Dart, such as getting the size, clearing, dropping and checking whether a repository is dropped.'
 label: Other Operations
 icon: cpu
 order: 10

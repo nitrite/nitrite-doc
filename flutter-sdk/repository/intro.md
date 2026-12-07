@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to ObjectRepository in Flutter and Dart, the type-safe Nitrite API for storing Dart objects, with class types, keys and EntityDecorator.'
 label: Introduction
 icon: info
 order: 17

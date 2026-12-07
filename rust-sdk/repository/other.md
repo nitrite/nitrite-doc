@@ -1,4 +1,5 @@
 ---
+description: 'Other Nitrite object repository operations in Rust, such as the backing document_collection, events, processors and attributes from PersistentCollection.'
 label: Other Operations
 icon: tools
 order: 11

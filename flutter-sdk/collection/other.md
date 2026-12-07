@@ -1,4 +1,5 @@
 ---
+description: 'Other Nitrite collection operations in Flutter and Dart, such as getting the size, clearing, dropping and checking whether a document collection is dropped.'
 label: Other Operations
 icon: cpu
 order: 13

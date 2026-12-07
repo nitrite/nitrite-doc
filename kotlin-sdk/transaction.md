@@ -1,4 +1,5 @@
 ---
+description: 'How to use Nitrite transactions in Kotlin with Potassium Nitrite builder functions for Session and Transaction, with commit and rollback.'
 label: Transaction
 icon: git-pull-request
 order: 11

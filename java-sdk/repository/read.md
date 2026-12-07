@@ -1,4 +1,5 @@
 ---
+description: 'How to read entities from a Nitrite object repository in Java with find, filters, find options and getById, returning a typed Cursor of results.'
 label: Read Operations
 icon: search
 order: 13

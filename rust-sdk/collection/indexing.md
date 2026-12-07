@@ -1,4 +1,5 @@
 ---
+description: 'How to create unique, non-unique, full-text and compound indexes on Nitrite collections in Rust with IndexOptions helpers to speed up queries.'
 label: Indexing
 icon: list-unordered
 order: 14

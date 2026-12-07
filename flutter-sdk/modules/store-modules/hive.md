@@ -1,4 +1,5 @@
 ---
+description: 'How to add and configure the Hive storage module so Nitrite, the embedded NoSQL database for Flutter and Dart, persists data to a file on disk.'
 label: Hive Modules
 icon: heading
 order: 10

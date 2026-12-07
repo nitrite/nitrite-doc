@@ -1,4 +1,5 @@
 ---
+description: 'How to install Nitrite for Rust with cargo: the core nitrite crate, nitrite-derive and the optional crates for storage, spatial and full-text search.'
 label: Usage
 icon: code
 order: 3

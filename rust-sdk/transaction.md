@@ -1,4 +1,5 @@
 ---
+description: 'How to use session-based transactions in Nitrite for Rust with with_session, isolated collection and repository views, commit and rollback.'
 label: Transaction
 icon: shield-check
 order: 11

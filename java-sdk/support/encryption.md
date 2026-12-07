@@ -1,4 +1,5 @@
 ---
+description: 'How to encrypt data in Nitrite for Java with the nitrite-support module, using the password-based AESEncryptor or your own Encryptor implementation.'
 label: Encryption
 icon: key
 order: 1

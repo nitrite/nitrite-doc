@@ -1,4 +1,5 @@
 ---
+description: 'How to insert, update and remove documents in a Nitrite collection in Flutter and Dart, including WriteResult, NitriteId handling and index updates.'
 label: Write Operations
 icon: pencil
 order: 16

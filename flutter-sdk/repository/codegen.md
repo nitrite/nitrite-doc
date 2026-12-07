@@ -1,4 +1,5 @@
 ---
+description: 'How to use the Nitrite code generator in Flutter and Dart with build_runner to generate entity metadata and converters for ObjectRepository.'
 label: Code Generator
 icon: file-code
 order: 16

@@ -1,4 +1,5 @@
 ---
+description: 'How to create and use Nitrite documents in Kotlin with Potassium Nitrite extension functions such as documentOf, including nested documents.'
 label: Document
 icon: project-roadmap
 order: 18

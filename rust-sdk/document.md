@@ -1,4 +1,5 @@
 ---
+description: 'How Nitrite documents work in Rust: schemaless records with string keys, Value entries, nested documents and arrays, created with Document::new or doc!.'
 label: Document
 icon: file
 order: 18

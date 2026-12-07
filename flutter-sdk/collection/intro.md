@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to NitriteCollection in Flutter and Dart: creating named document collections in the Nitrite embedded NoSQL database and naming limits.'
 label: Introduction
 icon: info
 order: 17

@@ -1,4 +1,5 @@
 ---
+description: 'How to create, open and configure Nitrite, the embedded Java NoSQL database, either in-memory or on disk with the MVStore or RocksDB storage modules.'
 icon: database
 label: Nitrite Database
 order: 19

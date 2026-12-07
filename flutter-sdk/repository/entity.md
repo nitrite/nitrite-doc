@@ -1,4 +1,5 @@
 ---
+description: 'How to define entities for Nitrite object repositories in Flutter and Dart with the @Entity, @Id and @Index annotations and generated mixins.'
 label: Entity
 icon: diamond
 order: 15

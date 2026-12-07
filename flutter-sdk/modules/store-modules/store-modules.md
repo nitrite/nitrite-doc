@@ -1,4 +1,5 @@
 ---
+description: 'An overview of storage modules for Nitrite in Flutter and Dart: the default in-memory store, the Hive module for persistence and custom stores.'
 label: Storage Module
 icon: database
 order: 4

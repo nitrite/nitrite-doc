@@ -1,4 +1,5 @@
 ---
+description: 'How to create and manage unique, non-unique and full-text indexes on Nitrite object repositories in Flutter and Dart, through annotations or the API.'
 label: Indexing
 icon: list-ordered
 order: 11

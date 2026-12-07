@@ -1,4 +1,5 @@
 ---
+description: 'How to read documents from a Nitrite collection in Java with find, filters, find options and getById, returning a DocumentCursor from the embedded database.'
 label: Read Operations
 icon: search
 order: 15

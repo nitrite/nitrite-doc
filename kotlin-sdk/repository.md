@@ -1,4 +1,5 @@
 ---
+description: 'How to use Nitrite object repositories in Kotlin with Potassium Nitrite higher-order functions, creating typed repositories by class type and key.'
 label: Object Repository
 icon: container
 order: 16

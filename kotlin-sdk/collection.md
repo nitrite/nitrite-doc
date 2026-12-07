@@ -1,4 +1,5 @@
 ---
+description: 'How to work with Nitrite collections in Kotlin using Potassium Nitrite, which adds higher-order functions for inserting documents and creating indexes.'
 label: Nitrite Collection
 icon: stack
 order: 17

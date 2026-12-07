@@ -1,4 +1,5 @@
 ---
+description: 'How to add the Nitrite Jackson mapper module in Java with Maven or Gradle to convert Java objects to Nitrite documents without writing EntityConverters.'
 label: Jackson Mapper Module
 icon: zap
 order: 1

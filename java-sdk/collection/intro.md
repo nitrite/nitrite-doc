@@ -1,4 +1,5 @@
 ---
+description: 'An introduction to NitriteCollection in Java: thread-safe named document collections in the Nitrite embedded NoSQL database, creating them and naming limits.'
 label: Introduction
 icon: info
 order: 17

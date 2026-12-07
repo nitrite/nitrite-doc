@@ -1,4 +1,5 @@
 ---
+description: 'How to query Nitrite collections and repositories in Rust with the fluent field() filter DSL, covering equality, comparison, range and combined filters.'
 label: Filters
 icon: filter
 order: 15

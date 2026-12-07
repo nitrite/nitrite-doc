@@ -1,4 +1,5 @@
 ---
+description: 'How the Nitrite module system works in Flutter and Dart: NitriteModule and NitritePlugin, loading optional modules and replacing default plugins.'
 label: Module System
 icon: gear
 order: 4

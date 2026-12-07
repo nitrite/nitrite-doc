@@ -1,4 +1,5 @@
 ---
+description: 'How to build a custom storage module for Nitrite in Rust using the public StoreModule and NitriteStoreProvider traits when Fjall is not the right fit.'
 label: Custom Storage Modules
 icon: check-circle
 order: 1

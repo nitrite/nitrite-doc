@@ -1,4 +1,5 @@
 ---
+description: 'How to use transactions in Nitrite for Flutter and Dart: sessions, commit and rollback on collections and repositories in the embedded NoSQL database.'
 label: Transaction
 icon: git-pull-request
 order: 11

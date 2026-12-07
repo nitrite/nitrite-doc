@@ -1,4 +1,5 @@
 ---
+description: 'How to export and import a Nitrite database in Java as JSON with the nitrite-support library, for the whole database or chosen collections and repositories.'
 label: Import/Export
 icon: arrow-switch
 order: 2

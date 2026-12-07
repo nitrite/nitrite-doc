@@ -1,4 +1,5 @@
 ---
+description: 'How to encrypt document fields in Nitrite for Flutter and Dart with the nitrite_support library and StringFieldEncryptionProcessor, with or without a password.'
 label: Encryption
 icon: key
 order: 1

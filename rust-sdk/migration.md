@@ -1,4 +1,5 @@
 ---
+description: 'How to run versioned schema migrations in Nitrite for Rust with Migration and InstructionSet, and how to upgrade Fjall storage from 0.10.x to 1.0.0.'
 label: Schema Migration
 icon: iterations
 order: 10

@@ -1,4 +1,5 @@
 ---
+description: 'How the Nitrite module system works in Rust: NitriteModule, NitritePluginProvider and PluginRegistrar for adding storage engines and indexers.'
 label: Module System
 icon: workflow
 order: 5

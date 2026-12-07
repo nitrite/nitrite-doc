@@ -1,4 +1,5 @@
 ---
+description: 'Frequently asked questions about Nitrite, the embedded NoSQL document database for Java and Flutter: what it is, where it runs and how it differs from SQLite.'
 label: FAQ
 icon: question
 order: 4

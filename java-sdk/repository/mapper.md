@@ -1,4 +1,5 @@
 ---
+description: 'How NitriteMapper maps Java objects to Nitrite documents and back, using the default SimpleNitriteMapper and an EntityConverter for each class.'
 label: NitriteMapper
 icon: workflow
 order: 15

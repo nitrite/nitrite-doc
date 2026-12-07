@@ -1,4 +1,5 @@
 ---
+description: 'How the Nitrite module system works in Java: NitriteModule and NitritePlugin, loading optional modules and replacing the default plugin implementations.'
 label: Module System
 icon: gear
 order: 4

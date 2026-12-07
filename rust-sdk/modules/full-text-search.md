@@ -1,4 +1,5 @@
 ---
+description: 'How to add full-text search to Nitrite in Rust with the nitrite-tantivy-fts crate, which provides Tantivy-backed indexes and a full-text query DSL.'
 label: Full-Text Search
 icon: search
 order: 1

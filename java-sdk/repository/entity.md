@@ -1,4 +1,5 @@
 ---
+description: 'How to define entities for Nitrite object repositories in Java with @Entity, @Id, @Index, @Indices and @InheritIndices, or with an EntityDecorator.'
 label: Entity
 icon: diamond
 order: 16

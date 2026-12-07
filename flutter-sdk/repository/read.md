@@ -1,4 +1,5 @@
 ---
+description: 'How to read entities from a Nitrite object repository in Flutter and Dart with find, filters, find options and getById on the embedded NoSQL database.'
 label: Read Operations
 icon: search
 order: 12

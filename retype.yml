@@ -15,7 +15,7 @@ links:
     link: https://nitrite.dizitart.com
 
   - text: Github
-    link: https://github.com/nitrite
+    link: https://github.com/nitrite/nitrite-java
     icon: mark-github
     target: blank
 
@@ -37,6 +37,12 @@ footer:
       target: blank
     - text: License
       link: license.md
+    - text: Source on GitHub
+      link: https://github.com/nitrite/nitrite-java
+      target: blank
+    - text: All repositories
+      link: https://github.com/nitrite
+      target: blank
 
 meta:
   title: " | Nitrite"
